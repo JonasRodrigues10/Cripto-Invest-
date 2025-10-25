@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cripto Invest — Dicas e Ebook</title>
+  <meta name="description" content="Cripto Invest — Aprenda tudo sobre criptomoedas. Baixe o ebook gratuito e receba dicas e notícias do mercado.">
+  <meta name="keywords" content="criptomoedas, bitcoin, investir, ebook, segurança digital">
+  <meta name="author" content="Cripto Invest">
+  <link rel="icon" href="assets/bitcoin_logo.png" type="image/png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4393913104929889"
+     crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-dark: #081122;
+      --bg-card: #0d1c38;
+      --accent: #1e6fe8;
+      --gold: #ffcc00;
+      --text-light: #f2f6ff;
+      --text-muted: #9bb1d6;
+      --radius: 14px;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .sidebar {
+      width: 250px;
+      background: #0b1b36;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 10px;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      transition: transform 0.3s ease;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+    }
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff1b0, #ffcc00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #3b2b00;
+      font-size: 22px;
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+    }
+    .logo span { font-size: 18px; font-weight: 700; }
+    .menu { display: flex; flex-direction: column; gap: 8px; }
+    .menu a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 12px 15px;
+      border-radius: 10px;
+      transition: background 0.2s ease, color 0.2s ease;
+      font-weight: 500;
+    }
+    .menu a:hover, .menu a.active {
+      background: rgba(255,255,255,0.05);
+      color: var(--gold);
+    }
+
+    .content {
+      margin-left: 250px;
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: margin-left 0.3s ease;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin-top: 0; color: var(--gold); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px;
+      border-radius: var(--radius);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .ebook-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), #2aa0ff);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 15px rgba(31, 111, 232, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ebook-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(31,111,232,0.4); }
+
+    .newsletter {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .newsletter input {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-light);
+    }
+    .newsletter button {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.active { transform: translateX(0); }
+      .content { margin-left: 0; }
+      .menu-toggle {
+        position: fixed; top: 15px; left: 15px;
+        background: var(--accent); color: white;
+        border: none; padding: 10px 14px;
+        border-radius: 8px; cursor: pointer;
+        z-index: 20;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-circle">₿</div>
+      <span>Cripto Invest</span>
+    </div>
+    <nav class="menu">
+      <a href="#inicio" class="active">🏠 Início</a>
+      <a href="#dicas">💡 Dicas</a>
+      <a href="#ebook">📘 Ebook</a>
+      <a href="#newsletter">📩 Newsletter</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <section class="card" id="inicio">
+      <h2>Bem-vindo ao Cripto Invest</h2>
+      <p>Descubra como investir em criptomoedas com segurança e estratégia. Nosso conteúdo foi criado para quem quer entender o mercado cripto de forma simples e objetiva.</p>
+    </section>
+
+    <section class="card" id="dicas">
+      <h2>Dicas Rápidas</h2>
+      <div class="grid">
+        <div class="item"><h3>🔒 Segurança</h3><p>Guarde suas senhas e chaves em locais offline e seguros.</p></div>
+        <div class="item"><h3>⚖️ Diversificação</h3><p>Não invista todo o seu capital em apenas uma moeda.</p></div>
+        <div class="item"><h3>🧠 Educação</h3><p>Aprenda antes de investir. Conhecimento é o melhor ativo.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="ebook">
+      <h2>Baixe o Ebook Gratuito</h2>
+      <p>Domine os conceitos básicos das criptomoedas em um guia rápido e prático de 5 páginas.</p>
+      <a class="ebook-btn" href="ebook_criptomoedas_5paginas.pdf" download>📘 Baixar Ebook</a>
+    </section>
+
+    <section class="card" id="newsletter">
+      <h2>Assine Nossa Newsletter</h2>
+      <p>Receba as principais notícias e oportunidades sobre o mercado cripto diretamente no seu e-mail.</p>
+      <form class="newsletter" action="https://formspree.io/f/movajbze" method="POST">
+        <input type="email" name="email" placeholder="Digite seu e-mail" required>
+        <button type="submit">Inscrever-se</button>
+      </form>
+    </section>
+
+    <footer>© 2025 Cripto Invest — Conteúdo educativo. Não é recomendação financeira.</footer>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
